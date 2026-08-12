@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif TKA SD - Literasi (Inferensial)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .reading-content {
+            font-family: 'Lora', serif;
+            line-height: 1.85;
+            font-size: 1.15rem;
+            color: #334155;
+            text-align: justify;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .option-label:hover {
+            border-color: #cbd5e1;
+            background-color: #f1f5f9;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-top: 0.3rem;
+            margin-right: 0.75rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Status colors for grading */
+        .correct-answer {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534;
+        }
+        
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+
+        .disabled-label {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        /* Print optimization */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white; }
+            .option-label { border-color: transparent; padding: 0; margin-bottom: 0.5rem; background: transparent; }
+        }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <nav class="no-print sticky top-0 bg-white/90 backdrop-blur-md border-b border-slate-200 z-50 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <span class="font-bold text-slate-800 flex items-center gap-2">
+                <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                Asesmen Interaktif Pusmendik
+            </span>
+            <div class="flex gap-3">
+                <button onclick="window.scrollTo(0, document.body.scrollHeight)" class="text-sm font-semibold text-slate-600 hover:text-teal-600">Ke Bawah</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 bg-white shadow-xl min-h-screen my-4 sm:my-8 rounded-xl border border-slate-100">
+        
+        <header class="text-center mb-10 pb-8 border-b-2 border-slate-800">
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 uppercase tracking-wide">Latihan Soal Tes Kemampuan Akademik (TKA) SD/MI</h1>
+            <p class="text-lg text-slate-700 font-medium">Literasi Membaca - Kompetensi Pemahaman Inferensial</p>
+            <div class="mt-4 inline-block bg-amber-100 text-amber-800 px-4 py-2 rounded-lg text-sm font-semibold border border-amber-200">
+                Instruksi: Jawablah seluruh soal, kemudian klik tombol "Koreksi Jawaban" di bagian bawah.
+            </div>
+        </header>
+
+        <section class="mb-14">
+            <div class="bg-slate-100 border-l-4 border-teal-600 p-4 mb-8 rounded-r-lg">
+                <p class="font-bold text-slate-800">Bacalah teks fiksi berikut dengan saksama untuk menjawab soal nomor 1 sampai 6!</p>
+            </div>
+            
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-slate-900">Petualangan Bimo di Hutan Damar</h2>
+            </div>
+            
+            <article class="reading-content space-y-6">
+                <p>Di pinggir desa yang asri, berbatasan langsung dengan Hutan Damar yang sangat lebat, tinggallah seorang anak laki-laki berusia sepuluh tahun bernama Bimo. Bimo dikenal oleh teman-temannya sebagai anak yang <em>kepala batu</em>. Jika ia sudah menginginkan atau meyakini sesuatu, tidak ada seorang pun yang bisa menasihati atau melarangnya. Suatu hari, Bimo mendengar cerita dari teman-teman sekelasnya tentang bunga anggrek bercahaya yang konon hanya mekar setiap sepuluh tahun sekali di bagian paling tengah Hutan Damar. Teman-temannya hanya berani bercerita dari mulut ke mulut, tetapi sama sekali tidak ada yang berani masuk ke sana karena hutan itu sangat luas, gelap, dan menyesatkan. Namun, Bimo merasa dirinya adalah anak yang paling berani dan hebat. "Ah, hutan begini saja kalian sudah ketakutan. Aku akan masuk dan membawa bunga itu ke desa besok pagi supaya kalian tahu siapa yang paling hebat!" ucap Bimo dengan sifat <em>besar kepala</em>.</p>
+                
+                <p>Keesokan harinya, sesaat sebelum matahari terbit, Bimo menyelinap masuk ke dalam Hutan Damar dengan membawa bekal seadanya, yaitu sebotol air minum dan dua potong roti tawar. Ia berjalan dengan langkah gagah, menyusuri jalan setapak yang ditutupi oleh lumut hijau yang licin. Awalnya, perjalanan tersebut terasa sangat menyenangkan. Kupu-kupu beraneka warna berterbangan di sekitarnya, burung-burung berkicau riang dari dahan ke dahan, dan udara pagi terasa sangat segar menyentuh kulit. Namun, setelah berjalan tanpa henti selama lebih dari tiga jam, suasana mulai berubah drastis. Pohon-pohon menjulang semakin tinggi dan jarak antarpohon semakin rapat. Sinar matahari yang tadinya terang benderang kini hanya bisa menyusup sedikit dari celah-celah dedaunan, membuat suasana hutan menjadi remang-remang. Bimo mulai kebingungan. Ia mencoba kembali berbalik arah, tetapi setiap jalan terlihat sama persis. Jantungnya berdebar kencang tak karuan. Ia menyadari bahwa kesombongannya telah membawanya ke dalam masalah yang sangat besar.</p>
+                
+                <p>Di tengah rasa putus asa dan ketakutan yang melanda, Bimo tiba-tiba mendengar suara gemerisik dari balik semak-semak. Ia merinding dan bersembunyi di balik batang pohon mahoni yang besar. Ternyata, sumber suara itu adalah seekor anak rusa yang kakinya terjepit kuat di antara akar pohon beringin tua. Melihat rusa kecil itu merintih kesakitan, sifat asli Bimo yang sebenarnya sangat peduli pada hewan pun muncul. Ia seketika lupa pada rasa takutnya sendiri. Dengan sangat hati-hati, Bimo mendekat dan berusaha keras merenggangkan akar tersebut hingga kaki rusa terlepas. Rusa itu menatap Bimo sejenak, lalu berjalan pincang ke suatu arah sambil sesekali menengok ke belakang, seolah-olah mengajak Bimo untuk mengikutinya.</p>
+                
+                <p>Karena sudah tidak punya pilihan arah yang lain, Bimo memutuskan untuk mengikuti rusa tersebut dari belakang. Ajaibnya, rusa kecil itu menuntun Bimo melewati rute yang aman, hingga akhirnya berujung di pinggir sungai kecil di batas desanya, tepat saat hari mulai gelap. Di ujung jalan, rusa itu melompat dan menghilang di balik semak-semak. Bimo <em>menghela napas panjang</em>, merasa sangat lega dan bersyukur bisa kembali dengan selamat berkat bantuan rusa yang ditolongnya. Semenjak kejadian hari itu, Bimo berubah drastis. Ia tidak lagi sombong dan mulai mendengarkan nasihat dari orang tuanya. Bimo sadar bahwa meremehkan peringatan orang lain bisa berakibat fatal bagi dirinya.</p>
+            </article>
+        </section>
+
+        <form id="quizForm" class="space-y-12">
+            <!-- Soal 1 -->
+            <div class="question-container" data-q="1">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">1</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menjelaskan makna ungkapan yang digunakan dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Pada paragraf pertama, Bimo dideskripsikan sebagai anak yang <em>kepala batu</em>. Berdasarkan cerita tersebut, apa makna dari ungkapan <em>kepala batu</em>?</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q1" value="A"> <span>A. Anak yang sangat cerdas dalam memahami pelajaran sekolah.</span></label>
+                    <label class="option-label"><input type="radio" name="q1" value="B"> <span>B. Susah dinasihati dan selalu memaksakan kehendaknya sendiri.</span></label>
+                    <label class="option-label"><input type="radio" name="q1" value="C"> <span>C. Memiliki fisik yang sangat kuat saat menjelajah hutan.</span></label>
+                    <label class="option-label"><input type="radio" name="q1" value="D"> <span>D. Anak yang selalu bersikap ramah dan sopan kepada teman.</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 2 -->
+            <div class="question-container" data-q="2">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">2</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menjelaskan makna ungkapan yang digunakan dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Saat berbicara kepada teman-temannya di paragraf pertama, Bimo mengucapkan kalimat dengan sifat <em>besar kepala</em>. Apa arti dari ungkapan tersebut?</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q2" value="A"> <span>A. Penakut dan mudah menyerah</span></label>
+                    <label class="option-label"><input type="radio" name="q2" value="B"> <span>B. Sombong dan suka menyombongkan diri</span></label>
+                    <label class="option-label"><input type="radio" name="q2" value="C"> <span>C. Pemberani dan pantang mundur</span></label>
+                    <label class="option-label"><input type="radio" name="q2" value="D"> <span>D. Sabar dalam menghadapi cobaan</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 3 -->
+            <div class="question-container" data-q="3">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">3</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menyimpulkan ide pokok, gagasan pendukung, amanat, tokoh, peristiwa, dan/atau nilai-nilai dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Meskipun Bimo dikenal sombong, dapat disimpulkan bahwa ia memiliki watak tersembunyi yang baik. Berdasarkan peristiwa di paragraf ketiga, apa watak asli Bimo tersebut?</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q3" value="A"> <span>A. Mudah putus asa saat tersesat di kegelapan hutan.</span></label>
+                    <label class="option-label"><input type="radio" name="q3" value="B"> <span>B. Gemar berburu binatang liar di dalam hutan.</span></label>
+                    <label class="option-label"><input type="radio" name="q3" value="C"> <span>C. Peduli dan rela menolong makhluk yang sedang kesusahan.</span></label>
+                    <label class="option-label"><input type="radio" name="q3" value="D"> <span>D. Sabar menunggu bunga anggrek bercahaya mekar.</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 4 -->
+            <div class="question-container" data-q="4">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">4</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menyimpulkan perubahan sederhana pada objek, karakter, dan/atau latar dalam teks fiksi atau nonfiksi.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">PGK MCMA (Pilihan Ganda Kompleks)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-1 text-base">Bagaimana simpulan perubahan sifat atau karakter Bimo setelah ia berhasil keluar dari Hutan Damar?</p>
+                <p class="text-sm text-slate-500 italic mb-4">Klik/beri tanda centang pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.</p>
+                
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="checkbox" name="q4" value="A"> <span>Bimo menjadi anak yang mau mendengarkan nasihat orang tuanya.</span></label>
+                    <label class="option-label"><input type="checkbox" name="q4" value="B"> <span>Bimo semakin sering meremehkan peringatan dari teman-temannya.</span></label>
+                    <label class="option-label"><input type="checkbox" name="q4" value="C"> <span>Bimo menyadari kesalahannya dan tidak lagi bersikap sombong.</span></label>
+                    <label class="option-label"><input type="checkbox" name="q4" value="D"> <span>Bimo menjadi anak yang penakut dan mengurung diri di rumah.</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 5 -->
+            <div class="question-container" data-q="5">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">5</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menyimpulkan ide pokok, gagasan pendukung, amanat, tokoh, peristiwa, dan/atau nilai-nilai dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Apa pesan moral (amanat) utama yang dapat diambil dari kisah petualangan Bimo tersebut?</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q5" value="A"> <span>A. Kita harus selalu membawa bekal makanan yang banyak saat bermain di luar.</span></label>
+                    <label class="option-label"><input type="radio" name="q5" value="B"> <span>B. Kesombongan dan meremehkan nasihat orang lain dapat membawa kita pada bahaya.</span></label>
+                    <label class="option-label"><input type="radio" name="q5" value="C"> <span>C. Hewan liar di hutan sebaiknya tidak boleh didekati oleh anak-anak.</span></label>
+                    <label class="option-label"><input type="radio" name="q5" value="D"> <span>D. Jangan pernah percaya pada cerita tentang bunga yang bisa bercahaya.</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 6 -->
+            <div class="question-container" data-q="6">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">6</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menyimpulkan ide pokok, gagasan pendukung, amanat, tokoh, peristiwa, dan/atau nilai-nilai dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Dari kejadian di dalam teks, mengapa akhirnya Bimo bisa selamat dan menemukan jalan pulang ke desa?</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q6" value="A"> <span>A. Karena ia dituntun oleh anak rusa yang sebelumnya telah ia tolong.</span></label>
+                    <label class="option-label"><input type="radio" name="q6" value="B"> <span>B. Karena ia mengingat kembali jalan masuk melalui lumut hijau.</span></label>
+                    <label class="option-label"><input type="radio" name="q6" value="C"> <span>C. Karena ia mengikuti arah sinar matahari terbenam.</span></label>
+                    <label class="option-label"><input type="radio" name="q6" value="D"> <span>D. Karena teman-temannya menyusul ke dalam hutan.</span></label>
+                </div>
+            </div>
+
+            <section class="mt-16 pt-12 border-t-2 border-slate-200">
+                <div class="bg-slate-100 border-l-4 border-teal-600 p-4 mb-8 rounded-r-lg">
+                    <p class="font-bold text-slate-800">Bacalah teks fiksi berikut dengan saksama untuk menjawab soal nomor 7 sampai 12!</p>
+                </div>
+                
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-slate-900">Kisah Layang-Layang Putus di Desa Sukamaju</h2>
+                </div>
+                
+                <article class="reading-content space-y-6">
+                    <p>Sore itu, langit di atas lapangan Desa Sukamaju dihiasi oleh puluhan layang-layang berbagai warna dan ukuran. Angin berembus cukup kencang dari arah selatan, cuaca yang sangat sempurna untuk bermain layang-layang. Di sudut lapangan, terlihat Riki sedang sibuk mengulur benang gelasan miliknya. Layang-layang merah bergambar naga milik Riki terbang paling tinggi dan gagah di antara yang lain. Di sebelahnya, ada Doni yang sedang memegang layang-layang biru sederhana yang terbuat dari kertas koran bekas. Doni tampak bersedih karena layang-layangnya tidak bisa terbang dengan stabil, selalu saja oleng ke kanan dan ke kiri lalu menukik tajam ke tanah.</p>
+                    
+                    <p>"Makanya, Don, kalau buat layang-layang itu rangkanya harus seimbang. Jangan asal ikat saja. Lihat punyaku, terbang anteng seperti burung elang," ledek Riki sambil tersenyum <em>tinggi hati</em>. Doni hanya diam mendengarnya. Ia sadar bahwa layang-layangnya memang jelek karena ia merakitnya sendiri dari barang-barang bekas, tidak seperti layang-layang milik Riki yang dibeli dari toko mainan paling mahal di pusat kota.</p>
+    
+                    <p>Beberapa saat kemudian, angin tiba-tiba bertiup dengan sangat kencang. Banyak anak yang kesulitan mengendalikan tarikan layang-layangnya. Layang-layang naga milik Riki mulai bergerak liar. Riki panik dan menarik benang gelasannya terlalu kuat. "Krak!" Benang gelasan yang tipis itu pun putus. Layang-layang merah kebanggaan Riki terbang tanpa arah, terbawa angin kencang hingga akhirnya tersangkut kuat di dahan pohon mangga yang paling tinggi di pinggir lapangan. Riki hampir menangis melihat hal itu. Ia berlari ke bawah pohon, tetapi pohonnya terlalu tinggi dan licin untuk dipanjat. Teman-teman yang lain hanya berkerumun melihat tanpa bisa melakukan apa-apa.</p>
+    
+                    <p>Melihat Riki yang sedang bersedih dan panik, Doni tidak tinggal diam. Ia segera berlari pulang ke rumahnya yang kebetulan tidak jauh dari lapangan tersebut. Tak lama kemudian, Doni kembali dengan napas terengah-engah membawa sebatang galah bambu yang sangat panjang, yang biasa digunakan ayahnya untuk memetik buah kelapa. Doni berusaha keras menjangkau benang layang-layang Riki dengan ujung bambu tersebut. Setelah mencoba berkali-kali dan keringat bercucuran, ujung galah akhirnya berhasil mengait benang layang-layang itu. Dengan sangat hati-hati agar kertasnya tidak sobek, Doni menariknya turun.</p>
+    
+                    <p>Riki menatap Doni dengan perasaan campur aduk. Ia merasa sangat malu karena sebelumnya telah mengejek hasil karya sahabatnya itu. "Doni, terima kasih banyak ya. Maafkan aku, tadi aku sudah <em>memandang sebelah mata</em> padamu dan mengejek layang-layang buatanmu," ucap Riki dengan suara pelan sambil menunduk menyesal. "Tidak apa-apa, Riki. Kita kan berteman, sudah seharusnya saling membantu," jawab Doni sambil tersenyum tulus.</p>
+    
+                    <p>Sore itu menjadi pelajaran yang sangat berharga bagi Riki. Ia mengajak Doni ke rumahnya dan memberikan salah satu layang-layang koleksinya agar mereka bisa merakitnya bersama. Sejak saat itu, Riki belajar untuk selalu menghargai orang lain dan mereka berdua menjadi sahabat karib yang tak terpisahkan.</p>
+                </article>
+            </section>
+
+            <!-- Soal 7 -->
+            <div class="question-container" data-q="7">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">7</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menjelaskan makna ungkapan yang digunakan dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Pada paragraf kedua, Riki meledek Doni sambil tersenyum <em>tinggi hati</em>. Apa makna dari ungkapan tersebut?</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q7" value="A"> <span>A. Merasa paling hebat (sombong).</span></label>
+                    <label class="option-label"><input type="radio" name="q7" value="B"> <span>B. Merasa sangat gembira.</span></label>
+                    <label class="option-label"><input type="radio" name="q7" value="C"> <span>C. Merasa sabar dan ikhlas.</span></label>
+                    <label class="option-label"><input type="radio" name="q7" value="D"> <span>D. Merasa sangat cerdas.</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 8 -->
+            <div class="question-container" data-q="8">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">8</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menyimpulkan ide pokok, gagasan pendukung, amanat, tokoh, peristiwa, dan/atau nilai-nilai dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">PGK MCMA (Pilihan Ganda Kompleks)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-1 text-base">Berdasarkan tindakan yang dilakukannya saat layangan Riki putus, kesimpulan apa yang tepat mengenai watak/karakter Doni?</p>
+                <p class="text-sm text-slate-500 italic mb-4">Klik/beri tanda centang pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.</p>
+                
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="checkbox" name="q8" value="A"> <span>Doni suka membalas dendam saat temannya kesusahan.</span></label>
+                    <label class="option-label"><input type="checkbox" name="q8" value="B"> <span>Doni adalah anak yang pemaaf meski sebelumnya telah diejek.</span></label>
+                    <label class="option-label"><input type="checkbox" name="q8" value="C"> <span>Doni iri hati terhadap mainan mahal milik orang lain.</span></label>
+                    <label class="option-label"><input type="checkbox" name="q8" value="D"> <span>Doni memiliki sifat peduli dan siap membantu teman.</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 9 -->
+            <div class="question-container" data-q="9">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">9</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menjelaskan makna ungkapan yang digunakan dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Di akhir cerita, Riki menyesal karena telah <em>memandang sebelah mata</em> pada Doni. Arti ungkapan <em>memandang sebelah mata</em> adalah...</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q9" value="A"> <span>A. Melihat dengan cara memejamkan satu mata.</span></label>
+                    <label class="option-label"><input type="radio" name="q9" value="B"> <span>B. Memperhatikan pekerjaan orang lain dengan sangat teliti.</span></label>
+                    <label class="option-label"><input type="radio" name="q9" value="C"> <span>C. Menganggap remeh atau merendahkan orang lain.</span></label>
+                    <label class="option-label"><input type="radio" name="q9" value="D"> <span>D. Mengagumi hasil karya yang dibuat oleh teman.</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 10 -->
+            <div class="question-container" data-q="10">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">10</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menyimpulkan ide pokok, gagasan pendukung, amanat, tokoh, peristiwa, dan/atau nilai-nilai dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Apa gagasan utama (ide pokok) yang diceritakan pada paragraf ketiga teks tersebut?</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q10" value="A"> <span>A. Riki berhasil membuat layang-layang baru dari bambu.</span></label>
+                    <label class="option-label"><input type="radio" name="q10" value="B"> <span>B. Peristiwa layang-layang Riki yang putus dan tersangkut di pohon akibat angin.</span></label>
+                    <label class="option-label"><input type="radio" name="q10" value="C"> <span>C. Teman-teman di lapangan membantu Riki memanjat pohon mangga.</span></label>
+                    <label class="option-label"><input type="radio" name="q10" value="D"> <span>D. Doni merasa sangat senang melihat layang-layang mahal milik Riki rusak.</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 11 -->
+            <div class="question-container" data-q="11">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">11</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menyimpulkan perubahan sederhana pada objek, karakter, dan/atau latar dalam teks fiksi atau nonfiksi.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Bagaimana simpulan perubahan karakter atau sikap Riki terhadap Doni di akhir cerita?</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q11" value="A"> <span>A. Riki tetap mengejek layang-layang Doni yang terbuat dari koran.</span></label>
+                    <label class="option-label"><input type="radio" name="q11" value="B"> <span>B. Riki semakin sombong dan memutuskan untuk menjauhi Doni.</span></label>
+                    <label class="option-label"><input type="radio" name="q11" value="C"> <span>C. Riki menyadari kesalahannya, belajar menghargai, dan menjadi sahabat Doni.</span></label>
+                    <label class="option-label"><input type="radio" name="q11" value="D"> <span>D. Riki marah karena Doni menggunakan galah bambu milik ayahnya.</span></label>
+                </div>
+            </div>
+
+            <!-- Soal 12 -->
+            <div class="question-container" data-q="12">
+                <table class="w-full text-sm text-left text-slate-800 border-collapse border border-slate-300 mb-5 bg-slate-50">
+                    <tbody>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300 w-1/4">No Soal</td><td class="p-2.5 font-bold text-teal-700">12</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Kompetensi</td><td class="p-2.5">Pemahaman Inferensial</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Sub Kompetensi</td><td class="p-2.5">Menyimpulkan ide pokok, gagasan pendukung, amanat, tokoh, peristiwa, dan/atau nilai-nilai dalam teks.</td></tr>
+                        <tr class="border-b border-slate-300"><td class="font-bold p-2.5 border-r border-slate-300">Bentuk Soal</td><td class="p-2.5">Pilihan Ganda (PG)</td></tr>
+                        <tr><td class="font-bold p-2.5 border-r border-slate-300 bg-teal-100">Kunci</td><td class="p-2.5 font-bold bg-teal-100 text-teal-800 key-display">***</td></tr>
+                    </tbody>
+                </table>
+                <p class="font-medium text-slate-900 mb-4 text-base">Nilai-nilai kehidupan atau pesan moral apa yang paling menonjol dan dapat diteladani dari sikap Doni dalam cerita tersebut?</p>
+                <div class="space-y-2 ml-2">
+                    <label class="option-label"><input type="radio" name="q12" value="A"> <span>A. Nilai kejujuran dalam membeli barang di toko mainan.</span></label>
+                    <label class="option-label"><input type="radio" name="q12" value="B"> <span>B. Nilai tolong-menolong tanpa pamrih dan kebesaran hati untuk memaafkan.</span></label>
+                    <label class="option-label"><input type="radio" name="q12" value="C"> <span>C. Nilai kedisiplinan dan keberanian memanjat pohon.</span></label>
+                    <label class="option-label"><input type="radio" name="q12" value="D"> <span>D. Nilai ketekunan dalam merakit layang-layang agar terbang tinggi.</span></label>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col items-center border-t-2 border-slate-200 no-print">
+                <button type="button" id="submitBtn" class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-xl text-lg font-bold transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Koreksi Jawaban Saya
+                </button>
+                <p id="errorMsg" class="text-red-500 mt-4 hidden font-medium">Harap jawab semua soal (12 soal) terlebih dahulu!</p>
+            </div>
+        </form>
+
+        <!-- Result Box (Hidden initially) -->
+        <div id="resultBox" class="hidden mt-10 p-8 bg-slate-900 text-white rounded-2xl text-center no-print">
+            <h2 class="text-3xl font-bold mb-2">Hasil Evaluasi</h2>
+            <p class="text-slate-300 mb-6">Nilai Latihan Anda</p>
+            <div class="text-6xl font-extrabold text-teal-400 mb-4" id="scoreDisplay">0/100</div>
+            <p class="text-lg" id="feedbackMessage">Bagus sekali!</p>
+        </div>
+
+        <section id="pembahasanSection" class="hidden mt-16 pt-12 border-t-2 border-slate-800 bg-slate-50 p-6 sm:p-10 rounded-xl">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 uppercase tracking-wide">Kunci Jawaban & Pembahasan Lengkap</h2>
+                <p class="text-slate-600 mt-2">Pemahaman Inferensial (TKA SD)</p>
+            </div>
+
+            <div class="space-y-6 text-sm sm:text-base text-slate-800">
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 1</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: B</p>
+                    <p>Makna ungkapan <em class="font-medium">kepala batu</em> merujuk pada sifat seseorang yang keras kepala, susah atau tidak mau mendengarkan nasihat orang lain, serta selalu memaksakan kehendak dan pendapatnya sendiri.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 2</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: B</p>
+                    <p>Ungkapan <em class="font-medium">besar kepala</em> dalam kalimat kiasan bahasa Indonesia memiliki arti sombong, congkak, atau terlalu membanggakan kemampuan diri sendiri di hadapan orang lain.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 3</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: C</p>
+                    <p>Walaupun di awal diceritakan bahwa Bimo itu sombong, paragraf ketiga menceritakan watak aslinya. Saat melihat anak rusa terjepit, rasa peduli Bimo muncul. Ia sampai mengabaikan rasa takutnya tersesat demi menolong melepaskan kaki rusa tersebut.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 4 (PGK)</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: A dan C (Pilihan 1 dan 3)</p>
+                    <p>Subkompetensi ini menuntut kemampuan menyimpulkan perubahan karakter. Di paragraf terakhir tertulis dengan jelas simpulan perubahannya: "Bimo berubah drastis. Ia tidak lagi sombong (Pilihan 3) dan mulai mendengarkan nasihat dari orang tuanya (Pilihan 1)."</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 5</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: B</p>
+                    <p>Amanat (pesan moral) disimpulkan dari keseluruhan alur cerita. Tersesatnya Bimo berawal dari kesombongannya dan kebiasaannya meremehkan peringatan orang lain tentang bahayanya Hutan Damar. Ini mengajarkan bahwa sifat sombong dapat mendatangkan musibah.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 6</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: A</p>
+                    <p>Dari paragraf keempat, peristiwa yang membuat Bimo selamat diceritakan dengan jelas. Ia keluar dari hutan yang menyesatkan itu karena dituntun atau mengikuti anak rusa kecil yang sebelumnya telah ia tolong dari jebakan akar pohon.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 7</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: A</p>
+                    <p>Sama halnya dengan "besar kepala", ungkapan <em class="font-medium">tinggi hati</em> juga memiliki makna sombong atau congkak, merasa bahwa dirinya lebih unggul dibandingkan dengan orang lain.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 8 (PGK)</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: B dan D (Pilihan 2 dan 4)</p>
+                    <p>Meskipun di awal ia diejek oleh Riki, saat Riki mengalami musibah (layangan nyangkut), Doni dengan peduli lari mengambil galah untuk membantu (Pilihan 4). Sikapnya di akhir cerita juga menegaskan bahwa ia adalah anak yang pemaaf (Pilihan 2).</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 9</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: C</p>
+                    <p>Idiom <em class="font-medium">memandang sebelah mata</em> artinya adalah meremehkan, menganggap enteng, atau merendahkan orang lain maupun hasil karya orang lain.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 10</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: B</p>
+                    <p>Ide pokok paragraf 3 berpusat pada satu insiden utama: tiupan angin kencang yang menyebabkan layang-layang merah kebanggaan Riki bergerak liar, putus, dan akhirnya tersangkut di dahan pohon mangga.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 11</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: C</p>
+                    <p>Menyimpulkan perubahan karakter tokoh. Setelah ditolong dengan susah payah oleh Doni, Riki merasa malu atas kesombongannya. Ia akhirnya meminta maaf secara tulus, belajar menghargai, dan mereka menjadi sahabat karib.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="font-bold text-lg mb-2 text-slate-900">Pembahasan Soal 12</p>
+                    <p class="font-semibold text-teal-700 mb-2">Kunci: B</p>
+                    <p>Pesan moral yang paling menonjol diajarkan melalui tindakan tokoh Doni, yaitu nilai kebesaran hati (mau memaafkan teman yang pernah mengejeknya) dan nilai tolong-menolong tanpa mengharapkan pamrih.</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <script>
+        // Kunci Jawaban Resmi (Format: [Single Answer] or Array for PGK)
+        const answerKeys = {
+            q1: 'B',
+            q2: 'B',
+            q3: 'C',
+            q4: ['A', 'C'], // PGK
+            q5: 'B',
+            q6: 'A',
+            q7: 'A',
+            q8: ['B', 'D'], // PGK
+            q9: 'C',
+            q10: 'B',
+            q11: 'C',
+            q12: 'B'
+        };
+
+        const formatKeyString = (val) => {
+            if (Array.isArray(val)) {
+                return val.join(', ');
+            }
+            return val;
+        };
+
+        // Utility to check array equality (order insensitive)
+        const arraysEqual = (a, b) => {
+            if (a.length !== b.length) return false;
+            const sortedA = [...a].sort();
+            const sortedB = [...b].sort();
+            return sortedA.every((val, index) => val === sortedB[index]);
+        };
+
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const form = document.getElementById('quizForm');
+            let answeredCount = 0;
+            let correctCount = 0;
+            const totalQuestions = 12;
+
+            // Simple validation to ensure all questions are attempted
+            for (let i = 1; i <= totalQuestions; i++) {
+                const inputs = form.querySelectorAll(`input[name="q${i}"]`);
+                let isAnswered = false;
+                inputs.forEach(input => { if(input.checked) isAnswered = true; });
+                if (isAnswered) answeredCount++;
+            }
+
+            // You can uncomment the validation below if you want to force answering all. 
+            // I'm skipping strict block so users can test freely.
+            /*
+            if(answeredCount < totalQuestions) {
+                document.getElementById('errorMsg').classList.remove('hidden');
+                return;
+            }
+            */
+            document.getElementById('errorMsg').classList.add('hidden');
+
+            // Grade answers
+            for (let i = 1; i <= totalQuestions; i++) {
+                const qName = `q${i}`;
+                const inputs = form.querySelectorAll(`input[name="${qName}"]`);
+                const container = document.querySelector(`.question-container[data-q="${i}"]`);
+                
+                // Collect user answers for this question
+                let userAnswers = [];
+                inputs.forEach(input => {
+                    if(input.checked) userAnswers.push(input.value);
+                    // Disable inputs after submission
+                    input.disabled = true;
+                    input.parentElement.classList.add('disabled-label');
+                });
+
+                const correctAnswers = answerKeys[qName];
+                let isCorrect = false;
+
+                // Check logic based on question type
+                if (Array.isArray(correctAnswers)) {
+                    // PGK MCMA
+                    isCorrect = arraysEqual(userAnswers, correctAnswers);
+                } else {
+                    // Normal PG
+                    isCorrect = userAnswers.length > 0 && userAnswers[0] === correctAnswers;
+                }
+
+                if (isCorrect) correctCount++;
+
+                // Highlight UI
+                inputs.forEach(input => {
+                    const label = input.parentElement;
+                    const val = input.value;
+                    
+                    const isPartOfCorrectAnswer = Array.isArray(correctAnswers) ? correctAnswers.includes(val) : correctAnswers === val;
+                    const isSelectedByUser = input.checked;
+
+                    if (isPartOfCorrectAnswer) {
+                        // Always show correct answers in green
+                        label.classList.add('correct-answer');
+                    } else if (isSelectedByUser && !isPartOfCorrectAnswer) {
+                        // Show wrong selections in red
+                        label.classList.add('wrong-answer');
+                    }
+                });
+
+                // Update Metadata Key Display
+                const keyDisplay = container.querySelector('.key-display');
+                if(keyDisplay) {
+                    keyDisplay.textContent = formatKeyString(correctAnswers);
+                    if(isCorrect) {
+                        keyDisplay.classList.add('text-green-700', 'bg-green-200');
+                    } else {
+                        keyDisplay.classList.add('text-red-700', 'bg-red-200');
+                    }
+                }
+            }
+
+            // Calculate Score
+            const score = Math.round((correctCount / totalQuestions) * 100);
+            
+            // Show Results
+            document.getElementById('scoreDisplay').textContent = `${score}/100`;
+            
+            let feedback = "";
+            if(score === 100) feedback = "Sempurna! Anda sangat memahami bacaan inferensial.";
+            else if(score >= 80) feedback = "Luar biasa! Sedikit lagi menuju sempurna.";
+            else if(score >= 60) feedback = "Cukup baik, mari pelajari lagi pembahasannya.";
+            else feedback = "Jangan menyerah! Ayo baca lagi pelan-pelan dan pelajari pembahasannya.";
+            
+            document.getElementById('feedbackMessage').textContent = feedback;
+            
+            document.getElementById('resultBox').classList.remove('hidden');
+            document.getElementById('resultBox').classList.add('fade-in');
+            
+            // Show Discussion
+            document.getElementById('pembahasanSection').classList.remove('hidden');
+            
+            // Hide submit button
+            this.classList.add('hidden');
+
+            // Scroll to result
+            document.getElementById('resultBox').scrollIntoView({behavior: "smooth", block: "center"});
+        });
+    </script>
+</body>
+</html>
+"Menambahkan index.html"
